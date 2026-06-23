@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Birthday Matrix</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  background: black;
+  font-family: monospace;
+}
+
+/* خلفية الكانفس */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* الرسالة فوق المطر */
+#text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  color: #ff4fd8;
+  font-size: clamp(30px, 6vw, 80px);
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 0 0 10px #ff4fd8, 0 0 25px #ff0080;
+  z-index: 10;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.7; transform: translate(-50%,-50%) scale(1); }
+  to { opacity: 1; transform: translate(-50%,-50%) scale(1.05); }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div id="text">🎉 Happy Birthday my Shosho 🎂💖</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%";
+const lettersArray = letters.split("");
+
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+
+for (let x = 0; x < columns; x++)
+  drops[x] = 1;
+
+function draw() {
+  // شفاف عشان يعطي أثر الذيل
+  ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = lettersArray[Math.floor(Math.random() * lettersArray.length)];
+
+    // ألوان متغيرة (نيون)
+    const hue = Math.random() * 360;
+    ctx.fillStyle = `hsl(${hue}, 100%, 60%)`;
+
+    ctx.font = fontSize + "px monospace";
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+      drops[i] = 0;
+
+    drops[i]++;
+  }
+}
+
+setInterval(draw, 33);
+
+// لو تغير حجم الشاشة
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
